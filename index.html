@@ -9,88 +9,97 @@
         <meta property="og:image:width" content="54">
         <meta property="og:image:height" content="54">
         <meta name="description" content="WHY BE THE [[Little Sponge]] WHO HATES ITS [[$4.99]] LIFE WHEN YOU CAN BE A [[BIG SHOT!!!]]">
-
         <link rel="stylesheet" href="font.css">
         <link rel="icon" type="image/svg" sizes="96x96" href="/img/base.svg">
         <link rel="icon" type="image/svg" sizes="16x16" href="/img/base.svg">
-        <title>TGS's Arras Server Database</title>
-
-    	<style>
-        	body {
-        		width: 100%;
-        		height: 100%;
-        		margin: 0;
-        		padding: 10px;
-        		background: #484848;
-        		box-sizing: border-box;
-        	}
-        	.content {
-        		margin: 80px auto;
-        		max-width: 760px;
-        		padding: 40px;
-        		background: #dde6eb;
-        		border-radius: 5px;
-        		font: 14px Ubuntu;
-        	}
-        	h1 {
-        		font: bold 28px Ubuntu;
-        		margin: 0 0 10px;
-        	}
-        	h2 {
-        		font: bold 21px Ubuntu;
-        		margin: 10px 0 0;
-        	}
-        	p {
-        		margin: 10px 0 0;
-        	}
-        	span {
-        		display: inline-block;
-        	}
-        	li > span {
-        		display: flex;
-        	}
-        	li > span > span:first-child {
-        		padding-right: 8px;
-        	}
-        	li > span > span:last-child {
-        		flex: 1;
-        	}
-        	a {
-        		color: #4e8100;
-        	}
-        	a:hover {
-        		color: #8abc3f;
-        	}
-    	</style>
+        <title>TGS's Tank Game Database</title>
+        <style>
+            body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 10px;
+                background: #484848;
+                box-sizing: border-box;
+            }
+            .content {
+                margin: 80px auto;
+                max-width: 760px;
+                padding: 40px;
+                background: #dde6eb;
+                border-radius: 5px;
+                font: 14px Ubuntu;
+            }
+            h1 {
+                font: bold 28px Ubuntu;
+                margin: 0 0 10px;
+            }
+            h2 {
+                font: bold 21px Ubuntu;
+                margin: 10px 0 0;
+            }
+            p {
+                margin: 10px 0 0;
+            }
+            span {
+                display: inline-block;
+            }
+            li > span {
+                display: flex;
+            }
+            li > span > span:first-child {
+                padding-right: 8px;
+            }
+            li > span > span:last-child {
+                flex: 1;
+            }
+            a {
+                color: #4e8100;
+            }
+            a:hover {
+                color: #8abc3f;
+            }
+        </style>
     </head>
-	<body>
+    <body>
         <script src="https://keepandroidopen.org/banner.js?link=https://keepandroidopen.org/cta/&size=mini&animation=off&hidebutton=off"></script>
-		<div class="content">
+        <div class="content">
             <!--
-            GUIDELINES
-            For a game to be listed here, it:
-            1. Must be playable (i.e. servers are still up, no matter what state the game is in)
-            2. Must be heavily based on or inspired by arras.io or Open Source Arras
-                - Games that play like arras.io and vanilla OSA go in the first section
-                - All other games go in the second section
-            3. Must NOT require account registration to play
-            4. Must NOT include any objectionable content
+                GUIDELINES
+                For a game to be listed here, it:
+                1. Must be playable (i.e. servers are still up, no matter what state the game is in)
+                2. Must NOT include any objectionable content
+                3. Must have been updated within the last year
 
-            If a game has not been updated in the last 6 months, it will be marked as abandoned.
+                If a game has not been updated in the last 6 months, it will be marked as abandoned.
             -->
-			<h1>TGS's Arras Server Database</h1>
-            <p>Main List (games that play like arras.io)</p>
+            <h1>TGS's Tank Game Database</h1>
+            <p>If you want to make your own tank game, check out <a href="https://github.com/open-source-arras/open-source-arras">Open Source Arras</a> and <a href="https://github.com/abcxff/diepcustom">diepcustom</a>.</p>
+            <p>No advertising or favoritism here, just a raw list in alphabetical order.</p>
+            <p><input type="checkbox" id="acc-toggle">Show games that require an account to play</p>
+            <p><input type="checkbox" id="mtx-toggle">Show games with microtransactions or other anti-free features</p>
             <ul>
                 <li><a href="https://adiss.io">adiss.io</a></li>
+                <li><a href="https://arras.io">arras.io</a></li>
+                <li class="acc" style="display: none;"><a href="https://biomeia.xyz/">Biomeia</a></li>
+                <li><s><a href="https://ddanker.io">ddanker.io</a></s> (abandoned)</li>
+                <li class="mtx" style="display: none;"><a title="Warning: 3AM Experiences - Continue at your own risk" href="https://diep.io">diep.io</a></li>
+                <li><a href="https://havre.io">havre.io</a> (<a href="https://beta.havre.io">beta</a>)</li>
                 <li><a href="http://40.233.86.177">Phoerras</a></li>
                 <li><a href="https://retrior.surge.sh">Retrior</a></li>
                 <li><a href="https://woomy.online">Woomy Online</a></li>
             </ul>
-            <p>Sub-list (games that play differently but are still recognisably "arras")</p>
-            <ul>
-                <li><s><a href="https://ddanker.io">ddanker.io</a></s> (abandoned)</li>
-            </ul>
-            <p>If you want to make your own game, check out <a href="https://github.com/open-source-arras/open-source-arras">Open Source Arras</a></p>
-		</div>
-	</body>
+        </div>
+        <script>
+            function toggle(type) {
+                const toggle = document.getElementById(`${type}-toggle`);
+                const update = () => document.querySelectorAll("." + type).forEach(x => x.style.display = toggle.checked ? "" : "none");
+                toggle.onchange = update;
+                update();
+            };
+            for (const type of ["acc", "mtx"]) {
+                toggle(type);
+            };
+        </script>
+    </body>
 </html>
